@@ -23,6 +23,7 @@ return {
         -- Add your custom LSP here
       },
       servers = {
+        herb_ls = {},
         -- ruby_lsp = {
         --   mason = false,
         --   cmd = { "bundle", "exec", "ruby-lsp" },
