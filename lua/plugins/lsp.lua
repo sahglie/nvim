@@ -23,17 +23,21 @@ return {
         -- Add your custom LSP here
       },
       servers = {
-        herb_ls = {},
-        -- ruby_lsp = {
-        --   mason = false,
-        --   cmd = { "bundle", "exec", "ruby-lsp" },
-        --   init_options = {
-        --     formatter = "standard",
-        --     testRunner = true,
-        --     addonSettings = { ["Ruby LSP Rails"] = { enablePendingMigrationsPrompt = false } },
-        --   },
-        -- },
+        herb_ls = {
+          on_init = function(client)
+            client.server_capabilities.inlayHintProvider = false
+          end,
+        },
+        ruby_lsp = {
+          on_init = function(client)
+            client.server_capabilities.codeLensProvider = nil
+            client.server_capabilities.inlayHintProvider = false
+          end,
+        },
         gopls = {
+          on_init = function(client)
+            client.server_capabilities.definitionProvider = false
+          end,
           settings = {
             gopls = {
               hints = {
@@ -50,6 +54,13 @@ return {
         },
         educationalsp = {},
         marksman = false,
+        templ = {
+          mason = false, -- you can remove this too if Mason's templ is v0.3.1118+
+          filetypes = { "templ", "go" },
+          on_init = function(client)
+            client.server_capabilities.codeLensProvider = nil
+          end,
+        },
       },
     },
   },

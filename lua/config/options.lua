@@ -22,3 +22,5 @@ vim.g.lazyvim_ruby_formatter = "standardrb"
 
 -- Then, define your custom highlight group
 -- vim.api.nvim_set_hl(0, "FzfLuaSelection", { bg = "#dddddd" })
+
+vim.filetype.add({ extension = { templ = "templ" } })
